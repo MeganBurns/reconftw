@@ -63,7 +63,7 @@ cp /root/.bashrc /root/original.bashrc
 apt clean all
 apt update
 apt full-upgrade -f -y --allow-downgrades
-apt install -y --no-install-recommends apt-utils ca-certificates curl git lsb-release nano wget vim jq htop net-tools dnsutils nmap python3 unzip whois
+apt install -y --no-install-recommends apt-utils ca-certificates curl git lsb-release nano wget vim jq htop net-tools dnsutils nmap python3 unzip whois openssh-client
 
 ###>> Configure Locales <<###
 apt install -y --no-install-recommends locales
@@ -122,12 +122,8 @@ RUN <<eot
 #!/bin/bash
 set -euxo pipefail
 if [ "${INSTALL_AXIOM}" = "true" ]; then
-    apt update && apt install -y --no-install-recommends openssh-client
-
     mkdir -p /root/.ssh
     mkdir -p /root/.axiom/configs
-
-    apt remove --purge -y openssh-client && apt autoremove -y && apt clean all
     find /var/lib/apt/lists -type f -delete
     find /var/cache -type f -delete
     find /var/log -type f -delete
